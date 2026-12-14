@@ -15,6 +15,14 @@ const Contact = () => {
         }
     }
 
+    const editTask = (id, updatedTask) => {
+        setTodos(
+            todos.map((todo) =>
+                todo.id === id ? { ...todo, task: updatedTask } : todo
+            )
+        )
+    }
+
     const removeTask = (id) => {
         setTodos([...todos.filter((todo) => todo.id !== id)])
     }
@@ -36,6 +44,7 @@ const Contact = () => {
                     <ToDo
                         key={todo.id}
                         todo={todo}
+                        editTask={editTask}
                         removeTask={removeTask}
                     />
                 ))}
