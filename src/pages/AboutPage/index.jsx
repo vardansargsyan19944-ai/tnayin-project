@@ -1,5 +1,6 @@
 import nkar3 from "../../assets/nkar3.webp";
 import Title from "../../components/Title/Title";
+import Likes from "../../components/Likes/Likes";
 
 const AboutPage = () => {
     return (
@@ -13,6 +14,7 @@ const AboutPage = () => {
                             className="w-full h-64 object-cover rounded-lg"
                         />
                         <Title />
+                        <Likes />
                     </div>
                 </div>
             </div>
