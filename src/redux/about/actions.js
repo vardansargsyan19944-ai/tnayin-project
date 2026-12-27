@@ -21,3 +21,21 @@ export function decrementLikes(){
         type:DECREMENT
     }
 }
+
+
+
+import { COMENT_CREATE, COMENT_DELETE } from "./types";
+
+export function commentCreate(text, id) {
+  return {
+    type: COMENT_CREATE,
+    data: { text, id },
+  };
+}
+
+export function commentDelete(id) {
+  return {
+    type: COMENT_DELETE,
+    id,
+  };
+}
