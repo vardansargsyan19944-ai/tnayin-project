@@ -1,25 +1,23 @@
-import nkar3 from "../../assets/nkar3.webp";
+import aboutNkar from "../../assets/nkar.jpg";
 import Title from "../../components/Title/Title";
 import Likes from "../../components/Likes/Likes";
+import Comments from "../../components/Comments/Comments";
 
 const AboutPage = () => {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-            <div className="max-w-md w-full">
-                <div className="bg-white rounded-xl shadow-md overflow-hidden p-5">
-                    <div className="flex flex-col items-center">
-                        <img
-                            src={nkar3}
-                            alt="nkar"
-                            className="w-full h-64 object-cover rounded-lg"
-                        />
+        <div className="about">
+            <div className="relative max-w-[600px] mx-auto my-[140px]">
+                <div className="flex p-[20px] shadow-[0_0_0_5px_rgb(71,111,111)] mx-[20px] mb-[20px]">
+                    <div className="flex flex-col max-w-[60%]">
+                        <img src={aboutNkar} alt="nkar" />
                         <Title />
                         <Likes />
                     </div>
+                    <Comments />
                 </div>
             </div>
         </div>
     );
-};
+}
 
 export default AboutPage;
