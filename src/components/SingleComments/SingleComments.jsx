@@ -1,52 +1,77 @@
-
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { commentDelete } from "../../redux/about/actions";
+import { commentDelete, commentUpdate } from "../../redux/about/actions";
 
 function SingleComments({ data }) {
-  const [commentText, setCommentText] = useState("");
-  const { text, id } = data;
-  const dispatch = useDispatch();
+    const [commentText, setCommentText] = useState('');
+    const [isEditing, setIsEditing] = useState(false);
+    const { text, id } = data;
+    const dispatch = useDispatch();
 
-  const handleUpdate = (e) => {
-    e.preventDefault();
-  };
-
-  const handleDelete = (e) => {
-    e.preventDefault();
-    dispatch(commentDelete(id));
-  };
-
-  useEffect(() => {
-    if (text) {
-      setCommentText(text);
+    const handleUpdate = (e) => {
+        e.preventDefault();
+        dispatch(commentUpdate(commentText, id));
+        setIsEditing(false);
     }
-  }, [text]);
 
-  const handleInput = (e) => {
-    setCommentText(e.target.value);
-  };
+    const handleDelete = (e) => {
+        e.preventDefault();
+        dispatch(commentDelete(id));
+    }
 
-  return (
-    <form
-      onSubmit={handleUpdate}
-      className="comment-item flex items-center gap-2"
-    >
-      <span
-        onClick={handleDelete}
-        className="comment-item-delete cursor-pointer w-[10px] text-red-600 font-bold select-none ml-[15px] [text-shadow:0_0_1px_darkred]"
-      >
-        X
-      </span>
-      <input
-        type="text"
-        value={commentText}
-        onChange={handleInput}
-        className="border border-gray-300 rounded px-2 py-1 outline-none focus:border-pink-400"
-      />
-      <input type="submit" hidden />
-    </form>
-  );
+    useEffect(() => {
+        if (text) {
+            setCommentText(text);
+        }
+    }, [text]);
+
+    const handleInput = (e) => {
+        setCommentText(e.target.value);
+    }
+
+    return (
+        <form
+            onSubmit={handleUpdate}
+            className="flex items-center justify-between gap-2 mt-2 ml-[15px] w-[200px] bg-gray-50 border border-gray-200 rounded-md px-2.5 py-1.5 shadow-sm"
+        >
+            {isEditing ? (
+                <input
+                    type="text"
+                    value={commentText}
+                    onChange={handleInput}
+                    autoFocus
+                    className="w-full text-sm bg-white border border-blue-400 rounded px-2 py-0.5 outline-none focus:ring-2 focus:ring-blue-200"
+                />
+            ) : (
+                <span className="text-sm text-gray-800 break-words flex-1">
+                    {commentText}
+                </span>
+            )}
+
+            <div className="flex items-center gap-1 shrink-0">
+                {!isEditing && (
+                    <button
+                        type="button"
+                        onClick={() => setIsEditing(true)}
+                        className="w-6 h-6 flex items-center justify-center rounded text-gray-500 hover:text-blue-600 hover:bg-blue-100 transition-colors cursor-pointer text-sm"
+                        title="Խմբագրել"
+                    >
+                        ✎
+                    </button>
+                )}
+                <button
+                    type="button"
+                    onClick={handleDelete}
+                    className="w-6 h-6 flex items-center justify-center rounded text-red-500 hover:text-red-700 hover:bg-red-100 transition-colors cursor-pointer font-bold text-xs"
+                    title="Ջնջել"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <input type="submit" hidden />
+        </form>
+    );
 }
 
 export default SingleComments;
